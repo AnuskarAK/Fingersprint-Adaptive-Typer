@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* DEFAULT (glass-dark) */
+    --bg-main: #0f172a; /* slate-900 */
+    --bg-surface: rgba(30, 41, 59, 0.5); /* slate-800/50 */
+    --bg-surface-solid: #1e293b; /* slate-800 */
+    --text-main: #f1f5f9; /* slate-100 */
+    --text-muted: #94a3b8; /* slate-400 */
+    --border-main: rgba(51, 65, 85, 0.5); /* slate-700/50 */
+    --accent-main: #2563eb; /* blue-600 */
+    --accent-hover: #3b82f6; /* blue-500 */
+    --color-correct: #e2e8f0; /* slate-200 */
+    --color-error: #ef4444; /* red-500 */
+  }
+
+  /* LIGHT THEME */
+  [data-theme='glass-light'] {
+    --bg-main: #f8fafc; /* slate-50 */
+    --bg-surface: rgba(255, 255, 255, 0.6);
+    --bg-surface-solid: #ffffff;
+    --text-main: #0f172a; /* slate-900 */
+    --text-muted: #64748b; /* slate-500 */
+    --border-main: rgba(203, 213, 225, 0.8); /* slate-300 */
+    --accent-main: #2563eb; /* blue-600 */
+    --accent-hover: #3b82f6; /* blue-500 */
+    --color-correct: #334155; /* slate-700 */
+    --color-error: #ef4444; /* red-500 */
+  }
+
+  /* NEON CYBERPUNK THEME */
+  [data-theme='neon-cyber'] {
+    --bg-main: #0a0a0c;
+    --bg-surface: rgba(20, 20, 25, 0.7);
+    --bg-surface-solid: #141419;
+    --text-main: #00ffcc; /* neon cyan */
+    --text-muted: #aaddcc;
+    --border-main: rgba(0, 255, 204, 0.3);
+    --accent-main: #ff00ff; /* neon pink */
+    --accent-hover: #ff33ff;
+    --color-correct: #00ffcc;
+    --color-error: #ff4500; /* neon red/orange */
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Base utility overrides leveraging CSS variables */
+.theme-bg { background-color: var(--bg-main); }
+.theme-surface { background-color: var(--bg-surface); }
+.theme-surface-solid { background-color: var(--bg-surface-solid); }
+.theme-text { color: var(--text-main); }
+.theme-text-muted { color: var(--text-muted); }
+.theme-border { border-color: var(--border-main); }
+.theme-accent { background-color: var(--accent-main); }
+.theme-accent:hover { background-color: var(--accent-hover); }
+.theme-correct { color: var(--color-correct); }
+.theme-error { color: var(--color-error); }
+
