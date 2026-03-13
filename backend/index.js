@@ -53,7 +53,7 @@ const sampleTexts = [
 // Socket.io integration
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
-  
+
   // Create or Join Room
   socket.on('join-room', ({ roomId, username }) => {
     socket.join(roomId);
@@ -73,7 +73,7 @@ io.on('connection', (socket) => {
     if (!existingPlayer) {
       rooms[roomId].players.push({
         id: socket.id,
-        username: username || `Guest-${Math.floor(Math.random()*1000)}`,
+        username: username || `Guest-${Math.floor(Math.random() * 1000)}`,
         progress: 0,
         wpm: 0,
         status: 'waiting' // waiting, playing, finished
@@ -88,10 +88,10 @@ io.on('connection', (socket) => {
     if (rooms[roomId]) {
       rooms[roomId].status = 'playing';
       rooms[roomId].startTime = Date.now();
-      
+
       // Update all players
       rooms[roomId].players.forEach(p => p.status = 'playing');
-      
+
       io.to(roomId).emit('game-started', rooms[roomId]);
     }
   });
@@ -103,7 +103,7 @@ io.on('connection', (socket) => {
       if (player) {
         player.progress = progress;
         player.wpm = wpm;
-        
+
         // Broadcast to everyone ELSE in the room to save bandwidth, 
         // or broadcast to everyone so they have SSOT. Let's broadcast to everyone for simplicity.
         io.to(roomId).emit('progress-update', {
@@ -123,7 +123,7 @@ io.on('connection', (socket) => {
         player.status = 'finished';
         player.finalWpm = wpm;
         player.finalAccuracy = accuracy;
-        
+
         io.to(roomId).emit('player-completed', player);
 
         // Check if everyone is finished
@@ -142,14 +142,14 @@ io.on('connection', (socket) => {
 
   socket.on('disconnect', () => {
     console.log(`User disconnected: ${socket.id}`);
-    
+
     // Remove player from any rooms they were in
     for (const roomId in rooms) {
       const room = rooms[roomId];
       const playerIndex = room.players.findIndex(p => p.id === socket.id);
       if (playerIndex !== -1) {
         room.players.splice(playerIndex, 1);
-        
+
         // If room is empty, delete it
         if (room.players.length === 0) {
           delete rooms[roomId];

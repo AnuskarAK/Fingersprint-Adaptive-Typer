@@ -4,6 +4,7 @@ import axios from 'axios';
 import TypingArea from '../../components/TypingArea/TypingArea';
 import LofiPlayer from '../../components/LofiPlayer';
 import { Code, Bot, Target, FileText } from 'lucide-react';
+import { generateRandomText, generateMeaningfulSentence } from '../../utils/wordList';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1/practice';
 
@@ -21,8 +22,9 @@ const SoloPracticePage = () => {
     setTargetText('');
     try {
       if (mode === 'standard') {
-        const res = await axios.get('https://baconipsum.com/api/?type=meat-and-filler&sentences=2');
-        setTargetText(res.data[0].toLowerCase().trim());
+        const sentence = generateMeaningfulSentence();
+        const randWords = generateRandomText(15);
+        setTargetText(`${sentence} ${randWords}`.trim());
       } else if (mode === 'code') {
         const res = await axios.get(`${API_URL}/code`);
         setTargetText(res.data.content);
